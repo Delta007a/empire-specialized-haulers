@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.8
+
+- Accept the reviewed EveJS 261130.2 login challenge with client build 3724492.
+
 ## 0.5.7
 
 - Verified EveJS 261126.2 with EVE client build 3724492 offline.

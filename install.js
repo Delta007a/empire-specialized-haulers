@@ -18,16 +18,20 @@ const sourceHash = file => hash(fs.readFileSync(file, "utf8").replace(/\r\n/g, "
 
 // The catalog wraps the encoded native challenge, so both its producer and
 // the marshal codec must match a reviewed contract for the selected client.
-const CURRENT_HANDSHAKE = "7aaa72247049b38d3f656f3b2c602877a8bcf0d9ff0af68f1795ff1327565ba7";
+const PREVIOUS_HANDSHAKE = "7aaa72247049b38d3f656f3b2c602877a8bcf0d9ff0af68f1795ff1327565ba7";
+const CURRENT_HANDSHAKE = "c9c35b26438d26e455f10898bad5c67907510543908a760c1e781ae89894036a";
 const CURRENT_MARSHAL = "1386060fc712b3a23b7968da51c51955f76341b42e2e162502e03a050f267df3";
 const LOGIN_CONTRACTS = new Map([
   [3396210, new Map([
     ["c84cffe20c00cf075a97daa31ca53c435af4f14c814e46d828760dbbb55fb566",
       "d78d3c7738b24ffa1315e1cc025b227a551fbeab251e36b0a25e70320c899092"],
     ["5e6d7445213c89c8ad58d58ace38ac1f08d6ebfb40f7ef7c4a2491626a8dab15", CURRENT_MARSHAL],
+    [PREVIOUS_HANDSHAKE, CURRENT_MARSHAL],
+  ])],
+  [fleet.clientBuild, new Map([
+    [PREVIOUS_HANDSHAKE, CURRENT_MARSHAL],
     [CURRENT_HANDSHAKE, CURRENT_MARSHAL],
   ])],
-  [fleet.clientBuild, new Map([[CURRENT_HANDSHAKE, CURRENT_MARSHAL]])],
 ]);
 
 function requireReady(condition, message) {
